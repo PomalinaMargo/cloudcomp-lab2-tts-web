@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="uk">
+<head>
+    <meta charset="utf-8">
+    <title>Перетворення тексту в аудіо</title>
+
+    <!-- Красивий шрифт -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --blue-50: #eff6ff;
+            --blue-100: #dbeafe;
+            --blue-500: #3b82f6;
+            --blue-600: #2563eb;
+            --blue-900: #0b1b3b;
+            --gray-100: #f3f4f6;
+            --gray-300: #d1d5db;
+            --gray-700: #374151;
+            --danger: #b91c1c;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            background: radial-gradient(circle at top, var(--blue-100), #020617);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #0f172a;
+        }
+
+        .page {
+            width: 100%;
+            max-width: 1100px;
+            padding: 32px 16px;
+        }
+
+        .page-header {
+            margin-bottom: 16px;
+            color: white;
+            text-align: center;
+        }
+
+        .page-header h1 {
+            margin: 0 0 4px;
+            font-size: 28px;
+            font-weight: 700;
+        }
+
+        .page-header p {
+            margin: 0;
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .card {
+            background: #ffffff;
+            border-radius: 18px;
+            box-shadow: 0 24px 60px rgba(15, 23, 42, 0.4);
+            padding: 24px 28px 28px;
+            display: grid;
+            grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+            gap: 24px;
+        }
+
+        @media (max-width: 900px) {
+            .card {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        h2 {
+            margin: 0 0 12px;
+            font-size: 18px;
+            color: var(--blue-900);
+        }
+
+        .section-title {
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: .08em;
+            color: var(--blue-600);
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        label {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--gray-700);
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        textarea {
+            width: 100%;
+            resize: vertical;
+            min-height: 180px;
+            padding: 10px 12px;
+            border-radius: 10px;
+            border: 1px solid var(--gray-300);
+            font-family: inherit;
+            font-size: 14px;
+            transition: border-color .15s, box-shadow .15s, background-color .15s;
+            background-color: var(--gray-100);
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: var(--blue-500);
+            box-shadow: 0 0 0 2px rgba(59, 130, 246, .3);
+            background: #fff;
+        }
+
+        select, input[type="radio"] {
+            font-family: inherit;
+        }
+
+        select {
+            width: 100%;
+            padding: 8px 10px;
+            border-radius: 10px;
+            border: 1px solid var(--gray-300);
+            font-size: 14px;
+            background-color: #f9fafb;
+            transition: border-color .15s, box-shadow .15s, background-color .15s;
+        }
+
+        select:focus {
+            outline: none;
+            border-color: var(--blue-500);
+            box-shadow: 0 0 0 2px rgba(59, 130, 246, .25);
+            background: #fff;
+        }
+
+        .radio-group {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 8px;
+        }
+
+        .radio-option {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 14px;
+            color: var(--gray-700);
+        }
+
+        .form-row {
+            margin-bottom: 14px;
+        }
+
+        .button-row {
+            margin-top: 10px;
+        }
+
+        .btn-primary {
+            border: none;
+            border-radius: 999px;
+            background: linear-gradient(135deg, var(--blue-500), var(--blue-600));
+            color: #fff;
+            padding: 10px 20px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 12px 25px rgba(37, 99, 235, 0.35);
+            transition: transform .1s ease, box-shadow .1s ease, filter .1s ease;
+        }
+
+        .btn-primary:hover {
+            filter: brightness(1.05);
+            box-shadow: 0 14px 30px rgba(37, 99, 235, 0.5);
+        }
+
+        .btn-primary:active {
+            transform: translateY(1px);
+            box-shadow: 0 8px 18px rgba(37, 99, 235, 0.45);
+        }
+
+        .warning {
+            margin-bottom: 12px;
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            color: var(--danger);
+            border-radius: 10px;
+            padding: 8px 10px;
+            font-size: 13px;
+        }
+
+        .side-panel {
+            border-left: 1px solid var(--blue-50);
+            padding-left: 18px;
+        }
+
+        @media (max-width: 900px) {
+            .side-panel {
+                border-left: none;
+                border-top: 1px solid var(--blue-50);
+                padding-left: 0;
+                padding-top: 16px;
+            }
+        }
+
+        .result-box {
+            background: var(--blue-50);
+            border-radius: 12px;
+            padding: 12px 14px;
+            margin-bottom: 12px;
+        }
+
+        audio {
+            width: 100%;
+            margin-top: 8px;
+        }
+
+        .small-label {
+            font-size: 12px;
+            color: var(--gray-700);
+            opacity: .85;
+            margin-bottom: 4px;
+        }
+    </style>
+</head>
+<body>
+<div class="page">
+    <div class="page-header">
+        <h1>Перетворення тексту в аудіо</h1>
+        <p>Google Cloud Text-to-Speech · підтримка різних мов, голосів і форматів</p>
+    </div>
+
+    <div class="card">
+        <!-- Ліва частина: форма -->
+        <section>
+            {% if warning %}
+                <div class="warning">
+                    {{ warning }}
+                </div>
+            {% endif %}
+
+            <div class="section-title">Тип введення</div>
+            <div class="form-row">
+                <div class="radio-group">
+                    <label class="radio-option">
+                        <input type="radio" name="input_type" value="Plain"
+                               form="tts-form"
+                               {% if form.input_type == 'Plain' %}checked{% endif %}>
+                        Звичайний текст
+                    </label>
+                    <label class="radio-option">
+                        <input type="radio" name="input_type" value="SSML"
+                               form="tts-form"
+                               {% if form.input_type == 'SSML' %}checked{% endif %}>
+                        SSML
+                    </label>
+                </div>
+                <div class="small-label">
+                    У режимі SSML використовуйте теги
+                    <code>&lt;speak&gt;...&lt;/speak&gt;</code>, <code>&lt;break&gt;</code>, <code>&lt;prosody&gt;</code> тощо.
+                </div>
+            </div>
+
+            <form method="post" id="tts-form">
+                <div class="form-row">
+                    <label for="text">Текст / SSML</label>
+                    <textarea id="text" name="text" rows="8">{{ text }}</textarea>
+                </div>
+
+                <div class="section-title">Налаштування</div>
+
+                <div class="form-row">
+                    <label for="language">Мова</label>
+                    <select id="language" name="language_name">
+                        {% for lang in supported_languages %}
+                            <option value="{{ lang }}"
+                                    {% if lang == form.language_name %}selected{% endif %}>
+                                {{ lang }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="form-row">
+                    <label for="gender">Стать голосу</label>
+                    <select id="gender" name="gender">
+                        {% for g in genders %}
+                            <option value="{{ g }}"
+                                    {% if g == form.gender %}selected{% endif %}>
+                                {{ g }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="form-row">
+                    <label for="voice">Голос</label>
+                    <select id="voice" name="voice_name">
+                        <option value="Автоматичний"
+                                {% if form.voice_name == 'Автоматичний' %}selected{% endif %}>
+                            Автоматичний
+                        </option>
+                        {% for v in voice_options %}
+                            <option value="{{ v }}"
+                                    {% if v == form.voice_name %}selected{% endif %}>
+                                {{ v }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                    <div class="small-label">
+                        Якщо не знаєш, що обрати – залиш «Автоматичний».
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <label for="fmt">Формат аудіо</label>
+                    <select id="fmt" name="audio_format">
+                        {% for fmt in audio_formats %}
+                            <option value="{{ fmt }}"
+                                    {% if fmt == form.audio_format %}selected{% endif %}>
+                                {{ fmt }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="button-row">
+                    <button type="submit" class="btn-primary">Згенерувати аудіо</button>
+                </div>
+            </form>
+        </section>
+
+        <!-- Права частина: тільки результат -->
+        <aside class="side-panel">
+            {% if audio_url %}
+                <h2>Результат</h2>
+                <div class="result-box">
+                    <div class="small-label">Прослухати</div>
+                    <audio controls>
+                        <source src="{{ audio_url }}">
+                        Ваш браузер не підтримує вбудоване відтворення аудіо.
+                    </audio>
+                    <div class="small-label" style="margin-top: 8px;">
+                        <a href="{{ audio_url }}" download>Скачати файл</a>
+                    </div>
+                </div>
+            {% else %}
+                <div class="result-box">
+                    <div class="small-label">
+                        Після генерації тут з’явиться плеєр із аудіо.
+                    </div>
+                </div>
+            {% endif %}
+        </aside>
+    </div>
+</div>
+</body>
+</html>
+
+
